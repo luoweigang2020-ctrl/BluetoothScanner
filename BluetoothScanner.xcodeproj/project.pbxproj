@@ -1,0 +1,63 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+ B00000000000000000000001 = { isa = PBXProject; buildConfigurationList = B00000000000000000000002; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en, Base,); mainGroup = B00000000000000000000003; productRefGroup = B00000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (B00000000000000000000005,); };
+ B00000000000000000000003 = { isa = PBXGroup; children = (B00000000000000000000006, B00000000000000000000007, B00000000000000000000004,); sourceTree = "<group>"; };
+ B00000000000000000000004 = { isa = PBXGroup; children = (B00000000000000000000008,); name = Products; sourceTree = "<group>"; };
+ B00000000000000000000005 = { isa = PBXNativeTarget; buildConfigurationList = B00000000000000000000009; buildPhases = (B00000000000000000000010, B00000000000000000000011, B00000000000000000000012,); buildRules = (); dependencies = (); name = BluetoothScanner; productName = BluetoothScanner; productReference = B00000000000000000000008; productType = "com.apple.product-type.application"; };
+ B00000000000000000000006 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/App.swift; sourceTree = "<group>"; };
+ B00000000000000000000007 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Scanner.swift; sourceTree = "<group>"; };
+ B00000000000000000000008 = { isa = PBXFileReference; explicitFileType = wrapper.application; path = BluetoothScanner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+ B00000000000000000000010 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B00000000000000000000013, B00000000000000000000014,); runOnlyForDeploymentPostprocessing = 0; };
+ B00000000000000000000011 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+ B00000000000000000000012 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+ B00000000000000000000013 = { isa = PBXBuildFile; fileRef = B00000000000000000000006; };
+ B00000000000000000000014 = { isa = PBXBuildFile; fileRef = B00000000000000000000007; };
+ B00000000000000000000002 = { isa = XCConfigurationList; buildConfigurations = (B00000000000000000000015, B00000000000000000000016,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+ B00000000000000000000009 = { isa = XCConfigurationList; buildConfigurations = (B00000000000000000000017, B00000000000000000000018,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+ B00000000000000000000015 = { isa = XCBuildConfiguration; name = Debug; buildSettings = {
+  SDKROOT = iphoneos;
+  IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+  SWIFT_VERSION = 5.0;
+  SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+  CLANG_ENABLE_MODULES = YES;
+ }; };
+ B00000000000000000000016 = { isa = XCBuildConfiguration; name = Release; buildSettings = {
+  SDKROOT = iphoneos;
+  IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+  SWIFT_VERSION = 5.0;
+  SWIFT_OPTIMIZATION_LEVEL = "-O";
+  CLANG_ENABLE_MODULES = YES;
+ }; };
+ B00000000000000000000017 = { isa = XCBuildConfiguration; name = Debug; buildSettings = {
+  PRODUCT_NAME = "$(TARGET_NAME)";
+  PRODUCT_BUNDLE_IDENTIFIER = org.localtest.BluetoothScanner;
+  TARGETED_DEVICE_FAMILY = 1;
+  CODE_SIGN_STYLE = Automatic;
+  MARKETING_VERSION = 1.0;
+  CURRENT_PROJECT_VERSION = 1;
+  GENERATE_INFOPLIST_FILE = YES;
+  INFOPLIST_KEY_CFBundleDisplayName = "蓝牙扫描";
+  INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "用于搜索附近的蓝牙设备、查看广播和连接你选择的设备。";
+  INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+  INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+ }; };
+ B00000000000000000000018 = { isa = XCBuildConfiguration; name = Release; buildSettings = {
+  PRODUCT_NAME = "$(TARGET_NAME)";
+  PRODUCT_BUNDLE_IDENTIFIER = org.localtest.BluetoothScanner;
+  TARGETED_DEVICE_FAMILY = 1;
+  CODE_SIGN_STYLE = Automatic;
+  MARKETING_VERSION = 1.0;
+  CURRENT_PROJECT_VERSION = 1;
+  GENERATE_INFOPLIST_FILE = YES;
+  INFOPLIST_KEY_CFBundleDisplayName = "蓝牙扫描";
+  INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "用于搜索附近的蓝牙设备、查看广播和连接你选择的设备。";
+  INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+  INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+ }; };
+ };
+ rootObject = B00000000000000000000001;
+}
