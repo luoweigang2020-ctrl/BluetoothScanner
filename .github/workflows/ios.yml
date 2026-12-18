@@ -1,0 +1,34 @@
+name: Build unsigned iPhone app
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and check app
+        shell: bash
+        run: |
+          set -eu
+          xcodebuild -project BluetoothScanner.xcodeproj -target BluetoothScanner \
+            -configuration Release -sdk iphoneos CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/Payload" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          cd "$RUNNER_TEMP"
+          app=Payload/BluetoothScanner.app
+          test -x "$app/BluetoothScanner"
+          plutil -lint "$app/Info.plist"
+          plutil -extract NSBluetoothAlwaysUsageDescription raw "$app/Info.plist"
+          zip -qry BluetoothScanner.ipa "$app"
+          unzip -tq BluetoothScanner.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BluetoothScanner-unsigned
+          path: ${{ runner.temp }}/BluetoothScanner.ipa
+          retention-days: 1
+          if-no-files-found: error
